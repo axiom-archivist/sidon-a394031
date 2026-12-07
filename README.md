@@ -1,22 +1,22 @@
 # New Binary Sidon Set Lower Bounds (`OEIS A394031`), Exact `[N, K, 5]₂` Linear Codes, and an Infinite Family in `GF(2)^(4k+1)`
 
-Self-contained, **zero-Mathlib, zero-`sorry`, zero-`native_decide` Lean 4.35.0** formalization (with independent dual-path Python verifiers and external kernel checking) establishing **four new binary Sidon set lower bounds** for [OEIS A394031](https://oeis.org/A394031), **four corresponding exact minimum-distance-5 binary linear codes** `[N, N - n, 5]₂`, and a **universal algebraic infinite-family theorem** raising the second-order constant on 80% of dimensions `n ≡ 5 (mod 8)` from `√2` to `2`.
+Self-contained, **zero-Mathlib, zero-`sorry`, zero-`native_decide` Lean 4.35.0** formalization (with independent dual-path Python verifiers and external kernel checking) establishing **four new binary Sidon set lower bounds** for [OEIS A394031](https://oeis.org/A394031), **four corresponding exact minimum-distance-5 binary linear codes** `[N, N - n, 5]₂`, and a **universal algebraic infinite-family existence theorem** raising the second-order constant on 80% of dimensions `n ≡ 5 (mod 8)` from `√2` to `2`.
 
 ## Verified Results Summary
 
 ### 1. Lean 4.35.0 Kernel-Verified Theorems (`comparator.json`)
 
-| Theorem (`SidonA394031.*`) | Dimension / Params | New Bound | Prior Published Best | Gain | Construction | Witness File |
+| Theorem (`SidonA394031.*`) | Dimension / Params | New Bound | Prior Published Best | Gain | Proof Witness / Method | Witness File |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | `sidon_lower_bound_17` | `GF(2)^17` | **`288`** | `279` (Thornburgh 2025) / `278` (CP 2026) | **`+9`** | Gold `x³`, 6 fibers (`poly = 0x11d`) | `witnesses/a394031_n17_m288_x3.txt` |
 | `sidon_lower_bound_19` | `GF(2)^19` | **`555`** | `552` (Dobbertin; Kölsch Nov 2026) / `544` (classical) | **`+3`** | Gold `x³`, 6 fibers (`poly = 0x211`) | `witnesses/a394031_n19_m555_x3.txt` |
-| `sidon_lower_bound_21` | `GF(2)^21` | **`1,087`** | `1,069` (Thornburgh 2025) / `1,068` (CP 2026) | **`+18`** | Theorem 1, `k = 5` (`poly = 0x409`, `γ = 182`) | `witnesses/a394031_n21_m1087_thm.txt` |
+| `sidon_lower_bound_21` | `GF(2)^21` | **`1,087`** | `1,069` (Thornburgh 2025) / `1,068` (CP 2026) | **`+18`** | Two-slice construction, `k = 5` (`poly = 0x409`, `γ = 182`) | `witnesses/a394031_n21_m1087_thm.txt` |
 | `sidon_lower_bound_23` | `GF(2)^23` | **`2,121`** | `2,112` (CP 2026 Table 2) | **`+9`** | Gold `x³`, 7 fibers (`poly = 0x805`) | `witnesses/a394031_n23_m2121_x3.txt` |
 | `linear_code_287_270_5` | `[287, 270, 5]₂` | exact `d = 5` | — | — | Parity-check matrix `M \ {0}` (`n = 17`) | `witnesses/a394031_n17_m288_x3.txt` |
 | `linear_code_554_535_5` | `[554, 535, 5]₂` | exact `d = 5` | — | — | Parity-check matrix `M \ {0}` (`n = 19`) | `witnesses/a394031_n19_m555_x3.txt` |
 | `linear_code_1086_1065_5` | `[1086, 1065, 5]₂` | exact `d = 5` | — | — | Parity-check matrix `M \ {0}` (`n = 21`) | `witnesses/a394031_n21_m1087_thm.txt` |
 | `linear_code_2120_2097_5` | `[2120, 2097, 5]₂` | exact `d = 5` | — | — | Parity-check matrix `M \ {0}` (`n = 23`) | `witnesses/a394031_n23_m2121_x3.txt` |
-| `subfield_gold_infinite_family` | `GF(2)^(4k+1)`, odd `k ≥ 1` | **`2^(2k) + 2^(k+1) - 1`** | `~2^(2k) + √2 · 2^k` (for `k ≢ 2 mod 5`) | `≈ 0.5858 · 2^k` | Subfield Gold two-slice family | Algebraic proof (`Solution.lean`) |
+| `subfield_gold_infinite_family` | `GF(2)^(4k+1)`, odd `k ≥ 1` | **`2^(2k) + 2^(k+1) - 1`** | `~2^(2k) + √2 · 2^k` (for `k ≢ 2 mod 5`) | `≈ 0.5858 · 2^k` | Existential bound (`∃ f`, witnessed via two-slice set) | Algebraic proof (`Solution.lean`) |
 
 ### 2. Additional Python-Verified Witnesses & Certificates
 
@@ -25,21 +25,29 @@ Self-contained, **zero-Mathlib, zero-`sorry`, zero-`native_decide` Lean 4.35.0**
 | `witnesses/a394031_n17_m288_x9.txt` | `17` | `288` | `[287, 270, 5]₂` | Maximal (`2¹⁷` scanned) | Gold `x⁹`, 6 fibers; **affine inequivalence vs `x³` NOT tested** |
 | `witnesses/a394031_n19_m554_x5.txt` | `19` | `554` | `[553, 534, 5]₂` | Maximal (`2¹⁹` scanned) | Gold `x⁵`, `+2` over Dobbertin `552` |
 | `witnesses/a394031_n13_m82_tie.txt` | `13` | `82` | `[81, 68, 5]₂` | — | Matches standing `n = 13` record `82` |
-| `n = 37` (`k = 9`) cert (`verify_sidon_xor.py`) | `37` | `263,167` | — | — | Theorem 1 instance: `x¹⁸ + x⁷ + 1` (`0x40081`), `γ = 2852` (`+298` over `262,869`); checked in Python only (not `rfl`-checked in Lean to keep external checker runtimes low) |
+| `n = 37` (`k = 9`) cert (`verify_sidon_xor.py`) | `37` | `263,167` | — | — | Two-slice instance: `x¹⁸ + x⁷ + 1` (`0x40081`), `γ = 2852` (`+298` over `262,869`); checked in Python only (not `rfl`-checked in Lean to keep external checker runtimes low) |
 
 *(Maximality of the canonical witnesses `n = 17` (`x³`), `n = 19` (`x³`), and `n = 21` (`k = 5`) was verified exhaustively in C++ over all `2^n` vectors; `n = 23` was not exhaustively scanned for maximality. Maximality is not formalized in Lean.)*
 
 ---
 
-## Theorem 1: The Subfield Gold Multi-Fiber Construction (6-Line Proof)
+## Theorem 1: Infinite-Family Existence Result and Two-Slice Construction
 
-**Theorem (`SidonA394031.subfield_gold_infinite_family`).** *Let $k \ge 1$ be odd, let $L = \mathbb{F}_{2^{2k}}$, let $K = \mathbb{F}_{2^k} = \{x \in L : x^{2^k} = x\}$ be its index-2 subfield, and let $\mathrm{Tr}_{L/K}(z) = z + z^{2^k}$. Choose any $\gamma \in L$ with $\mathrm{Tr}_{L/K}(\gamma) = 1$ (e.g., $\gamma = \beta / (\beta + \beta^{2^k})$ for any $\beta \in L \setminus K$). Define*
+### Formal Theorem Statement (`SidonA394031.subfield_gold_infinite_family`)
+
+*Let $k \ge 1$ be odd, let $L$ be a characteristic-$2$ field satisfying $z^{2^{2k}} = z$ for all $z \in L$ equipped with an injective enumeration of $2^{2k}$ elements, and let its Frobenius-fixed subfield $K = \{x \in L : x^{2^k} = x\}$ have cardinality $2^k$ (given by a bijection from $\mathrm{Fin}(2^k)$ sending $0 \mapsto 0$). Then the elementary abelian $2$-group $L \times L \times \mathbb{F}_2$ (isomorphic to $\mathbb{F}_2^{4k+1}$) contains a binary Sidon set of cardinality*
+
+$$|M| = 2^{2k} + 2^{k+1} - 1.$$
+
+*(Exact Lean conclusion: `Challenge.lean` states the existential result `∃ f : Fin (2 ^ (2 * k) + 2 ^ (k + 1) - 1) → α × α × Bool, ValidFieldSidon F (2 ^ (2 * k) + 2 ^ (k + 1) - 1) f`. It does not identify the witness points or quantify over a parameter $\gamma$ in the compared statement; the explicit set below is the informal construction account and the internal proof witness built inside `Solution.lean`.)*
+
+### Informal Construction & 6-Line Proof Account (Witness Built in `Solution.lean`)
+
+To prove `subfield_gold_infinite_family`, let $\mathrm{Tr}_{L/K}(z) = z + z^{2^k}$. Because $|L| = 2^{2k} > 2^k = |K|$, there exists $\beta \in L \setminus K$, and setting $\gamma = \beta / (\beta + \beta^{2^k})$ produces an element $\gamma \in L$ with $\mathrm{Tr}_{L/K}(\gamma) = 1$ (informally, any $\gamma \in L$ with $\mathrm{Tr}_{L/K}(\gamma) = 1$ works in the same argument). Define the two-slice set $M = (A \times \{0\}) \cup (B \times \{1\}) \subseteq L \times L \times \mathbb{F}_2$ by
 
 $$A = \{(x, x^3) : x \in L\}, \qquad B = \{(a, \gamma a^3) : a \in K\} \cup \{(a, \gamma a^3 + a) : a \in K \setminus \{0\}\}.$$
 
-*Then $M = (A \times \{0\}) \cup (B \times \{1\}) \subseteq L \times L \times \mathbb{F}_2 \cong \mathbb{F}_2^{4k+1}$ is a binary Sidon set of exact cardinality*
-
-$$|M| = 2^{2k} + 2^{k+1} - 1.$$
+Then $|M| = |A| + |B| = 2^{2k} + (2^k + 2^k - 1) = 2^{2k} + 2^{k+1} - 1$, and $M$ is a binary Sidon set.
 
 **Proof.** Any four-element zero sum in $M$ uses either `(4, 0)`, `(2, 2)`, or `(0, 4)` elements from slices `0` and `1`:
 
@@ -188,7 +196,8 @@ d0d379549204c474c2bc7c0bbc5deb05b5a956897b7c95d24941929a5a70b46e  a394031_n23_m2
 ## Scope Caveats & Transparency
 
 * **Lower bounds only:** None of the concrete theorems establish matching upper bounds `s_max(GF(2)^n) = m`.
-* **Finite field input to `subfield_gold_infinite_family`:** Because this repository is zero-Mathlib, `subfield_gold_infinite_family` takes the characteristic-2 field `L` (size `2^(2k)`) and its Frobenius-fixed subfield `K` (size `2^k`) as explicit inputs. All four concrete Sidon bounds (`n = 17, 19, 21, 23`) and all four linear code theorems are **100% unconditional**, building `GF(2^m) = GF(2)[X]/(p)` from scratch with certified irreducibility.
+* **Existential formal statement for `subfield_gold_infinite_family`:** In `Challenge.lean`, `subfield_gold_infinite_family` formally asserts the existence of a binary Sidon set of cardinality `2^(2k) + 2^(k+1) - 1` in `L × L × GF(2)` without naming its points or quantifying over a parameter `γ`. The displayed two-slice set `(A × {0}) ∪ (B × {1})` with `Tr_{L/K}(γ) = 1` is the informal construction account (implemented inside `Solution.lean` to prove the existential goal).
+* **Finite field input to `subfield_gold_infinite_family`:** Because this repository is zero-Mathlib, `subfield_gold_infinite_family` takes the characteristic-2 field `L` (satisfying `∀ z, z^(2^(2k)) = z` with an injective `2^(2k)`-element enumeration) and its Frobenius-fixed subfield `K` (size `2^k`) as explicit inputs. All four concrete Sidon bounds (`n = 17, 19, 21, 23`) and all four linear code theorems are **100% unconditional**, building `GF(2^m) = GF(2)[X]/(p)` from scratch with certified irreducibility.
 * **Inequivalence untested:** We do not claim that `a394031_n17_m288_x3.txt` and `a394031_n17_m288_x9.txt` are affinely inequivalent.
 * **Literature audit caveats (December 2026):** Interactive query tables at `mint.sbg.ac.at` were not directly reachable beyond static descriptions; priority outside the indexed public sources listed below is left open.
 * **AI disclosure:** Proof discovery, C++17 search programs, independent Python verifiers, zero-Mathlib Lean 4 formalization, and documentation were produced by Yassir Essai in collaboration with **Gemini 4 (Antigravity)**.

@@ -4,27 +4,33 @@ version: "v0.4"
 project:
   name: "New Binary Sidon Set Lower Bounds (OEIS A394031), Exact [N, K, 5]_2 Linear Codes, and an Infinite Family in GF(2)^(4k+1)"
   description: >-
-    This entry proves four new explicit lower bounds for OEIS A394031, the
+    This entry proves four new concrete lower bounds for OEIS A394031, the
     maximum cardinality s_max(GF(2)^n) of a binary Sidon set in GF(2)^n (no
     four pairwise distinct vectors sum to zero), four corresponding exact
     minimum-distance-5 binary linear code existence theorems [N, N - n, 5]_2,
-    and one universal algebraic infinite-family theorem in zero-Mathlib
-    Lean 4.35.0 (zero sorry outside Challenge.lean, zero native_decide).
-    Specifically, we establish s_max(GF(2)^17) >= 288 (+9 over Thornburgh 2025's
-    279; code [287, 270, 5]_2), s_max(GF(2)^19) >= 555 (+3 over the Dobbertin
-    APN bound 552, unconditional via Kolsch Nov 2026; code [554, 535, 5]_2),
-    s_max(GF(2)^21) >= 1087 (+18 over Thornburgh 2025's 1069; code
-    [1086, 1065, 5]_2), and s_max(GF(2)^23) >= 2121 (+9 over the prior
-    published bound 2112; code [2120, 2097, 5]_2). The n = 21 construction is
-    the k = 5 instance of our Subfield Gold Multi-Fiber Theorem: for every odd
-    k >= 1 and characteristic-2 field L of order 2^(2k) with Frobenius-fixed
-    subfield K of order 2^k, selecting gamma in L with Tr_{L/K}(gamma) = 1 and
-    taking A = {(x, x^3) : x in L} and B = {(a, gamma * a^3) : a in K} union
-    {(a, gamma * a^3 + a) : a in K \ {0}} yields a binary Sidon set
-    (A x {0}) union (B x {1}) subset L x L x GF(2) ~= GF(2)^(4k+1) of exact
-    size 2^(2k) + 2^(k+1) - 1, raising the second-order constant from sqrt(2)
-    to 2 on all odd k >= 5 with k != 2 (mod 5) (80% of dimensions n = 5 mod 8;
-    for k = 2 mod 5, Dobbertin APN bounds exceed this family).
+    and one universal algebraic infinite-family existence theorem in
+    zero-Mathlib Lean 4.35.0 (zero sorry outside Challenge.lean, zero
+    native_decide). Specifically, we establish s_max(GF(2)^17) >= 288 (+9 over
+    Thornburgh 2025's 279; code [287, 270, 5]_2), s_max(GF(2)^19) >= 555 (+3
+    over the Dobbertin APN bound 552, unconditional via Kolsch Nov 2026; code
+    [554, 535, 5]_2), s_max(GF(2)^21) >= 1087 (+18 over Thornburgh 2025's 1069;
+    code [1086, 1065, 5]_2), and s_max(GF(2)^23) >= 2121 (+9 over the prior
+    published bound 2112; code [2120, 2097, 5]_2). The compared infinite-family
+    theorem subfield_gold_infinite_family formally asserts the existence of a
+    binary Sidon set of exact cardinality 2^(2k) + 2^(k+1) - 1 in
+    L x L x GF(2) (isomorphic to GF(2)^(4k+1)) for every odd k >= 1 and every
+    characteristic-2 field L satisfying z^(2^(2k)) = z with an injective
+    2^(2k)-element enumeration and a Frobenius-fixed subfield K of order 2^k,
+    without naming its points or quantifying over a parameter in the Lean
+    conclusion. As the informal construction account (implemented inside
+    Solution.lean to witness the existential statement), choosing a parameter
+    gamma in L with Tr_{L/K}(gamma) = 1 and forming A = {(x, x^3) : x in L} and
+    B = {(a, gamma * a^3) : a in K} union {(a, gamma * a^3 + a) : a in K \ {0}}
+    yields a binary Sidon set (A x {0}) union (B x {1}) of cardinality
+    2^(2k) + 2^(k+1) - 1 (of which the n = 21 witness is the k = 5 instance),
+    raising the second-order constant from sqrt(2) to 2 on all odd k >= 5 with
+    k != 2 (mod 5) (80% of dimensions n = 5 mod 8; for k = 2 mod 5, Dobbertin
+    APN bounds exceed this family).
   authors:
     - "Yassir Essai"
   license: "MIT"
@@ -121,19 +127,21 @@ status:
     Unconditionally proves four concrete binary Sidon lower bounds (n = 17: 288,
     n = 19: 555, n = 21: 1087, n = 23: 2121), four exact minimum-distance-5
     binary linear codes ([287, 270, 5]_2, [554, 535, 5]_2, [1086, 1065, 5]_2,
-    [2120, 2097, 5]_2), and the universal algebraic Subfield Gold Multi-Fiber
-    Theorem (2^(2k) + 2^(k+1) - 1 for all odd k >= 1). Does NOT prove exact
-    maxima s_max(GF(2)^n) = m, does NOT test affine inequivalence between the
-    two size-288 witnesses at n = 17 (x^3 vs x^9), and does NOT re-prove the
-    general existence of finite fields GF(2^(2k)) for arbitrary k inside
-    subfield_gold_infinite_family (all four concrete bounds build GF(2^m) =
-    GF(2)[X]/(p) unconditionally via verified trial-division irreducibility).
-    For odd k = 2 (mod 5) (n = 29 mod 40), Dobbertin APN hyperplane
-    intersections exceed 2^(2k) + 2^(k+1) - 1 (e.g., 16672 > 16639 at n = 29).
-    An additional k = 9 (n = 37, |M| = 263,167, +298 over 262,869) irreducible
-    polynomial and subfield basis certificate is verified in Python inside
-    verifiers/verify_sidon_xor.py (not rfl-checked in Lean to keep external
-    checker runtimes low).
+    [2120, 2097, 5]_2), and the universal algebraic infinite-family existence
+    theorem subfield_gold_infinite_family asserting the existence of a binary
+    Sidon set of cardinality 2^(2k) + 2^(k+1) - 1 in L x L x GF(2) for all odd
+    k >= 1 (witnessed inside Solution.lean via the two-slice trace-one
+    construction). Does NOT prove exact maxima s_max(GF(2)^n) = m, does NOT test
+    affine inequivalence between the two size-288 witnesses at n = 17 (x^3 vs
+    x^9), and does NOT re-prove the general existence of finite fields
+    GF(2^(2k)) for arbitrary k inside subfield_gold_infinite_family (all four
+    concrete bounds build GF(2^m) = GF(2)[X]/(p) unconditionally via verified
+    trial-division irreducibility). For odd k = 2 (mod 5) (n = 29 mod 40),
+    Dobbertin APN hyperplane intersections exceed 2^(2k) + 2^(k+1) - 1 (e.g.,
+    16672 > 16639 at n = 29). An additional k = 9 (n = 37, |M| = 263,167, +298
+    over 262,869) irreducible polynomial and subfield basis certificate is
+    verified in Python inside verifiers/verify_sidon_xor.py (not rfl-checked in
+    Lean to keep external checker runtimes low).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -196,8 +204,14 @@ fidelity:
     every standard basis vector (rank(H) = n, so dim(C) = N - n), and an
     explicit 5-column zero-sum codeword (d <= 5, hence exact d = 5). The
     universal theorem subfield_gold_infinite_family operates over an explicit
-    Char2Field structure for L of order 2^(2k) and Frobenius-fixed subfield K
-    of order 2^k rather than constructing GF(2^(2k)) for general k.
+    Char2Field structure for L (satisfying z^(2^(2k)) = z with an injective
+    2^(2k)-element enumeration) and Frobenius-fixed subfield K of order 2^k
+    rather than constructing GF(2^(2k)) for general k. Moreover, its formal
+    Lean conclusion is existential (asserting existence of a binary Sidon set
+    of cardinality 2^(2k) + 2^(k+1) - 1 in L x L x GF(2)) without identifying
+    the witness points or quantifying over a trace-one parameter gamma; the
+    explicit two-slice set with Tr_{L/K}(gamma) = 1 is built inside
+    Solution.lean to prove that existential conclusion.
 
 review:
   status: self-assessed
@@ -227,7 +241,7 @@ alignment:
       lean: "SidonA394031.sidon_lower_bound_21"
       module: "Solution"
       status: proved
-      note: "Unconditional; Theorem 1 at k=5 over GF(2^10), poly 0x409, gamma=182 (+18 over 1069)."
+      note: "Unconditional; k=5 two-slice witness over GF(2^10), poly 0x409, gamma=182 (+18 over 1069)."
     - source: "Original lower bound s_max(GF(2)^23) >= 2121 for OEIS A394031"
       lean: "SidonA394031.sidon_lower_bound_23"
       module: "Solution"
@@ -253,11 +267,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Unconditional parity-check matrix from n=23 witness with exact rank 23 and explicit weight-5 codeword."
-    - source: "Subfield Gold Multi-Fiber Infinite-Family Theorem (s_max(GF(2)^(4k+1)) >= 2^(2k) + 2^(k+1) - 1, odd k >= 1)"
+    - source: "Existence of a binary Sidon set of size 2^(2k) + 2^(k+1) - 1 in L x L x GF(2) for odd k >= 1"
       lean: "SidonA394031.subfield_gold_infinite_family"
       module: "Solution"
       status: proved
-      note: "Explicit Char2Field L (order 2^(2k)) and Frobenius-fixed subfield K (order 2^k) inputs; beats prior published bounds on all odd k >= 5 with k != 2 (mod 5)."
+      note: "Formal existential theorem given explicit Char2Field L (order 2^(2k)) and Frobenius-fixed subfield K (order 2^k) inputs; proved inside Solution.lean via the two-slice construction with Tr_{L/K}(gamma) = 1. Beats prior published bounds on all odd k >= 5 with k != 2 (mod 5)."
 
 acknowledgements: >-
   OEIS A394031 was contributed by Aleksei Udovenko (2026). Prior lower and upper
