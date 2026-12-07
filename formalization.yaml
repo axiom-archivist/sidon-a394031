@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "New Binary Sidon Set Lower Bounds (OEIS A394031), Exact [N, K, 5]_2 Linear Codes, and an Infinite Family in GF(2)^(4k+1)"
+  description: >-
+    This entry proves four new explicit lower bounds for OEIS A394031, the
+    maximum cardinality s_max(GF(2)^n) of a binary Sidon set in GF(2)^n (no
+    four pairwise distinct vectors sum to zero), four corresponding exact
+    minimum-distance-5 binary linear code existence theorems [N, N - n, 5]_2,
+    and one universal algebraic infinite-family theorem in zero-Mathlib
+    Lean 4.35.0 (zero sorry outside Challenge.lean, zero native_decide).
+    Specifically, we establish s_max(GF(2)^17) >= 288 (+9 over Thornburgh 2025's
+    279; code [287, 270, 5]_2), s_max(GF(2)^19) >= 555 (+3 over the Dobbertin
+    APN bound 552, unconditional via Kolsch Nov 2026; code [554, 535, 5]_2),
+    s_max(GF(2)^21) >= 1087 (+18 over Thornburgh 2025's 1069; code
+    [1086, 1065, 5]_2), and s_max(GF(2)^23) >= 2121 (+9 over the prior
+    published bound 2112; code [2120, 2097, 5]_2). The n = 21 construction is
+    the k = 5 instance of our Subfield Gold Multi-Fiber Theorem: for every odd
+    k >= 1 and characteristic-2 field L of order 2^(2k) with Frobenius-fixed
+    subfield K of order 2^k, selecting gamma in L with Tr_{L/K}(gamma) = 1 and
+    taking A = {(x, x^3) : x in L} and B = {(a, gamma * a^3) : a in K} union
+    {(a, gamma * a^3 + a) : a in K \ {0}} yields a binary Sidon set
+    (A x {0}) union (B x {1}) subset L x L x GF(2) ~= GF(2)^(4k+1) of exact
+    size 2^(2k) + 2^(k+1) - 1, raising the second-order constant from sqrt(2)
+    to 2 on all odd k >= 5 with k != 2 (mod 5) (80% of dimensions n = 5 mod 8;
+    for k = 2 mod 5, Dobbertin APN bounds exceed this family).
+  authors:
+    - "Yassir Essai"
+  license: "MIT"
+  responsible_maintainers:
+    - "Yassir Essai"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["11B13", "94B05", "94D10"]
+
+sources:
+  - title: >-
+      Explicit multi-fiber Gold witnesses and Subfield Gold Multi-Fiber
+      Theorem for binary Sidon sets in GF(2)^n (OEIS A394031)
+    type: original-proof
+    relationship: other
+    note: >-
+      Original algebraic infinite-family proof and explicit multi-fiber
+      witnesses improving the published lower bounds on s_max(GF(2)^n) at
+      n = 17, 19, 21, 23 and for odd k >= 5 with k != 2 (mod 5) (n = 4k + 1).
+      Priority outside the public indexed literature audited in December 2026
+      is left open; interactive tables at mint.sbg.ac.at were not directly
+      reachable beyond static descriptions.
+  - title: "OEIS A394031: Maximum size of a Sidon set in F_2^n"
+    authors:
+      - "Aleksei Udovenko"
+    id: "https://oeis.org/A394031"
+    type: other
+    location: "https://oeis.org/A394031"
+    relationship: background
+    note: >-
+      OEIS entry created March 2026 (last modified October 29, 2026), recording
+      exact values a(1..10) = 2, 3, 4, 6, 7, 9, 12, 18, 24, 34. Exact small-n
+      terms a(1..5) = 2, 3, 4, 6, 7 are independently re-derived by exhaustive
+      search inside verifiers/verify_sidon_xor.py.
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "On large Sidon sets"
+    authors:
+      - "Ingo Czerwinski"
+      - "Alexander Pott"
+    id: "https://arxiv.org/abs/2411.12911"
+    type: article
+    location: "J. Combin. Theory Ser. A 220 (2026), 106129 (arXiv:2411.12911v3)"
+    relationship: background
+    note: >-
+      Primary lower-bound reference (Table 2 verified verbatim: n=17 -> 278,
+      n=19 -> 544/552 conditional on Dobbertin, n=21 -> 1068, n=23 -> 2112).
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "On generalizing cryptographic results to Sidon sets in F_2^n"
+    authors:
+      - "Thornburgh"
+    id: "https://arxiv.org/abs/2501.11184"
+    type: preprint
+    location: "https://arxiv.org/abs/2501.11184"
+    relationship: background
+    note: >-
+      Establishes the +1 improvement over inverse APN bounds for n = 4k + 1,
+      k >= 4 (giving n=17 -> 279, n=21 -> 1069, n=37 -> 262869).
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "A new upper bound for Sidon sets in F_2^(4k+3)"
+    authors:
+      - "Thornburgh"
+    id: "https://arxiv.org/abs/2609.27731"
+    type: preprint
+    location: "https://arxiv.org/abs/2609.27731"
+    relationship: background
+    note: >-
+      Upper bound 2^((n+1)/2) - 3 for n = 3 (mod 4), n >= 7 (September 2026);
+      cites Czerwinski-Pott (JCTA 2026) as the latest lower-bound benchmark.
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "The Walsh spectrum of the Dobbertin APN function"
+    authors:
+      - "Lukas Kolsch"
+    id: "https://arxiv.org/abs/2611.18907"
+    type: preprint
+    location: "https://arxiv.org/abs/2611.18907"
+    relationship: background
+    note: >-
+      November 2026 proof establishing L(F_q) = q^2(q + 1) on F_{q^5} (q = 2^r),
+      making the Dobbertin Sidon lower bound 2^(5r-1) + 2^(3r-1) + 2^(2r-1) in
+      GF(2)^(10r-1) unconditional (n=19 -> 552, n=29 -> 16672, n=69 -> 17180925952).
+      Exceeds our Theorem 1 precisely when odd k = 2 (mod 5).
+    license: "unknown"
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves four concrete binary Sidon lower bounds (n = 17: 288,
+    n = 19: 555, n = 21: 1087, n = 23: 2121), four exact minimum-distance-5
+    binary linear codes ([287, 270, 5]_2, [554, 535, 5]_2, [1086, 1065, 5]_2,
+    [2120, 2097, 5]_2), and the universal algebraic Subfield Gold Multi-Fiber
+    Theorem (2^(2k) + 2^(k+1) - 1 for all odd k >= 1). Does NOT prove exact
+    maxima s_max(GF(2)^n) = m, does NOT test affine inequivalence between the
+    two size-288 witnesses at n = 17 (x^3 vs x^9), and does NOT re-prove the
+    general existence of finite fields GF(2^(2k)) for arbitrary k inside
+    subfield_gold_infinite_family (all four concrete bounds build GF(2^m) =
+    GF(2)[X]/(p) unconditionally via verified trial-division irreducibility).
+    For odd k = 2 (mod 5) (n = 29 mod 40), Dobbertin APN hyperplane
+    intersections exceed 2^(2k) + 2^(k+1) - 1 (e.g., 16672 > 16639 at n = 29).
+    An additional k = 9 (n = 37, |M| = 263,167, +298 over 262,869) irreducible
+    polynomial and subfield basis certificate is verified in Python inside
+    verifiers/verify_sidon_xor.py (not rfl-checked in Lean to keep external
+    checker runtimes low).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini 4 (Antigravity)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Custom C++17 OpenMP multi-fiber Gold search programs (search/*.cpp),
+        two zero-shared-code independent Python verifiers (sorted pairwise-XOR
+        path and bit-packed syndrome parity-check matrix path), and zero-Mathlib
+        Lean 4.35.0 kernel verification using exact Euclidean GF(2)[X]/(p)
+        arithmetic, linear GF(2) squaring, precomputed linear trace bases, and
+        pure kernel reflection (rfl; no native_decide).
+      cost:
+        wall_time: >-
+          ~1 evening of search, algebraic proof discovery, literature audit,
+          Lean 4 formalization, external checking, and packaging
+        spend_usd: "subscription-based"
+        hardware: "2-vCPU x86_64 Linux cloud VM (7.8 GiB RAM)"
+      prompting_notes: >-
+        Human author directed problem selection, record-breaking ambition,
+        verification rigor, and scope caveats; AI agent discovered the Subfield
+        Gold Multi-Fiber proof, wrote the C++ search programs, independent
+        Python verifiers, zero-Mathlib Lean 4 formalization, and documentation.
+  spend_usd: "subscription-based"
+  notes: >-
+    All nine theorems in comparator.json are kernel-verified in Lean 4.35.0
+    without Mathlib, sorry (outside Challenge.lean), or native_decide (Solution
+    built in 168s on 2 vCPUs; total lake build 2m48.45s, zero warnings outside
+    Challenge.lean). Challenge and Solution match identically on all 11
+    advertised definitions/constructors and all 9 theorem declarations
+    (levelParams, Expr types, and definition bodies). Externally verified on the
+    lean4export 3.1.0 transitive closure of the 9 theorems (4.83s, 433,211
+    NDJSON lines, 21 MiB) and Solution.olean via nanoda_bin 0.4.19 (exit 0 in
+    55.83s, 2,923 declarations, 0 typechecker errors, strict
+    unpermitted_axiom_hard_error enabled, exported axioms exactly propext,
+    Quot.sound, Classical.choice), con-leche --verified (exit 0 in 1m17.85s,
+    2,710 declaration records accepted), leanchecker (exit 0 in 1m15.14s), and
+    leanchecker-paranoid (exit 0 in 1m51.53s). The bundled lean4lean binary in
+    the local toolchain rejected the Lean 4.35.0 .olean format (incompatible
+    header) and is not claimed as passing. Additionally,
+    verifiers/verify_sidon_xor.py (1.99s; sorted pairwise-XOR path + n=37 cert)
+    and verifiers/verify_code_parity.py (1.39s; bit-packed syndrome parity-check
+    matrix path + CertData.lean reconstruction check) independently verify all
+    seven files in witnesses/ (including the alternative n=17 x^9 witness, n=19
+    x^5 witness, and n=13 tie) against witnesses/SHA256SUMS. Maximality scans
+    for n=17 (2^17), n=19 (2^19), and n=21 (2^21) were executed in C++ search
+    runs and are not formally proved in Lean (n=23 was not exhaustively scanned).
+
+fidelity:
+  divergences: >-
+    Concrete bounds match OEIS A394031 verbatim: vectors in Fin n -> Bool =
+    GF(2)^n, injectivity enforces an m-element subset, and no four pairwise
+    distinct vectors XOR to zero. Linear code theorems specify exact parity-
+    check matrices H : Fin N -> (Fin n -> Bool) with no weight 1, 2, 3, or 4
+    zero-sum column subsets (d >= 5), explicit column combinations spanning
+    every standard basis vector (rank(H) = n, so dim(C) = N - n), and an
+    explicit 5-column zero-sum codeword (d <= 5, hence exact d = 5). The
+    universal theorem subfield_gold_infinite_family operates over an explicit
+    Char2Field structure for L of order 2^(2k) and Frobenius-fixed subfield K
+    of order 2^k rather than constructing GF(2^(2k)) for general k.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Yassir Essai"
+  notes: >-
+    Verified via Lean 4.35.0 kernel, four external checkers (nanoda_bin 0.4.19,
+    con-leche --verified, leanchecker, leanchecker-paranoid), exact Challenge
+    vs Solution Expr comparison, and two independent zero-shared-code Python
+    verifiers calibrated on exact OEIS A394031 terms a(1..5) = 2, 3, 4, 6, 7
+    and negative mutation controls. Not yet independently human peer-reviewed.
+
+alignment:
+  namespace: "SidonA394031"
+  statements:
+    - source: "Original lower bound s_max(GF(2)^17) >= 288 for OEIS A394031"
+      lean: "SidonA394031.sidon_lower_bound_17"
+      module: "Solution"
+      status: proved
+      note: "Unconditional; 6-fiber Gold x^3 over GF(2^8), poly 0x11d (+9 over 279)."
+    - source: "Original lower bound s_max(GF(2)^19) >= 555 for OEIS A394031"
+      lean: "SidonA394031.sidon_lower_bound_19"
+      module: "Solution"
+      status: proved
+      note: "Unconditional; 6-fiber Gold x^3 over GF(2^9), poly 0x211 (+3 over Dobbertin 552)."
+    - source: "Original lower bound s_max(GF(2)^21) >= 1087 for OEIS A394031"
+      lean: "SidonA394031.sidon_lower_bound_21"
+      module: "Solution"
+      status: proved
+      note: "Unconditional; Theorem 1 at k=5 over GF(2^10), poly 0x409, gamma=182 (+18 over 1069)."
+    - source: "Original lower bound s_max(GF(2)^23) >= 2121 for OEIS A394031"
+      lean: "SidonA394031.sidon_lower_bound_23"
+      module: "Solution"
+      status: proved
+      note: "Unconditional; 7-fiber Gold x^3 over GF(2^11), poly 0x805 (+9 over 2112)."
+    - source: "Existence of exact binary linear code [287, 270, 5]_2"
+      lean: "SidonA394031.linear_code_287_270_5"
+      module: "Solution"
+      status: proved
+      note: "Unconditional parity-check matrix from n=17 witness with exact rank 17 and explicit weight-5 codeword."
+    - source: "Existence of exact binary linear code [554, 535, 5]_2"
+      lean: "SidonA394031.linear_code_554_535_5"
+      module: "Solution"
+      status: proved
+      note: "Unconditional parity-check matrix from n=19 witness with exact rank 19 and explicit weight-5 codeword."
+    - source: "Existence of exact binary linear code [1086, 1065, 5]_2"
+      lean: "SidonA394031.linear_code_1086_1065_5"
+      module: "Solution"
+      status: proved
+      note: "Unconditional parity-check matrix from n=21 witness with exact rank 21 and explicit weight-5 codeword."
+    - source: "Existence of exact binary linear code [2120, 2097, 5]_2"
+      lean: "SidonA394031.linear_code_2120_2097_5"
+      module: "Solution"
+      status: proved
+      note: "Unconditional parity-check matrix from n=23 witness with exact rank 23 and explicit weight-5 codeword."
+    - source: "Subfield Gold Multi-Fiber Infinite-Family Theorem (s_max(GF(2)^(4k+1)) >= 2^(2k) + 2^(k+1) - 1, odd k >= 1)"
+      lean: "SidonA394031.subfield_gold_infinite_family"
+      module: "Solution"
+      status: proved
+      note: "Explicit Char2Field L (order 2^(2k)) and Frobenius-fixed subfield K (order 2^k) inputs; beats prior published bounds on all odd k >= 5 with k != 2 (mod 5)."
+
+acknowledgements: >-
+  OEIS A394031 was contributed by Aleksei Udovenko (2026). Prior lower and upper
+  bounds referenced here are due to Ingo Czerwinski and Alexander Pott (JCTA
+  2026), Thornburgh (2025, 2026), and Lukas Kolsch (2026). Proof search, C++
+  programs, independent Python verifiers, zero-Mathlib Lean 4 formalization,
+  and documentation were built with assistance from Gemini 4 (Antigravity).

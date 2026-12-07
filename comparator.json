@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SidonA394031.sidon_lower_bound_17",
+    "SidonA394031.sidon_lower_bound_19",
+    "SidonA394031.sidon_lower_bound_21",
+    "SidonA394031.sidon_lower_bound_23",
+    "SidonA394031.linear_code_287_270_5",
+    "SidonA394031.linear_code_554_535_5",
+    "SidonA394031.linear_code_1086_1065_5",
+    "SidonA394031.linear_code_2120_2097_5",
+    "SidonA394031.subfield_gold_infinite_family"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

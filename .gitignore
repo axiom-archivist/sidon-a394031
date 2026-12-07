@@ -1,0 +1,12 @@
+.lake/
+build/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.trace
+*.export
+smash_records
+smash_r678
+hybrid_strike
+gold_fiber_sweep
